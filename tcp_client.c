@@ -7,17 +7,22 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-#define SERVER "142.250.182.78"
-#define PORT 80
-
 int main() {
   struct sockaddr_in sock;
   int s;
   char buf[512];
-  char *data;
+  char *data = NULL;
   int ret;
-  data = "HEAD / HTTP/1.0\n\n";
+  size_t lsize = 0;
+  char SERVER[12];
+  int PORT;
 
+  printf("Enter the server ip you want to connect to:\n");
+  scanf("%s", SERVER);
+  printf("Enter the port:\n");
+  scanf("%d", &PORT);
+  getline(&data, &lsize, stdin);
+  data[lsize - 1] = '\0';
   s = socket(AF_INET, SOCK_STREAM, 0);
   if (s < 0) {
     printf("error creating socket");
@@ -33,9 +38,14 @@ int main() {
     printf("Error Connecting");
     return -1;
   }
-  write(s, data, strlen(data));
-  read(s, buf, 511);
+  while (strcmp(data, "q")) {
+    write(s, data, strlen(data));
+    read(s, buf, 511);
+    printf("%s\n", buf);
+    printf("%zu\n", lsize);
+    lsize = getline(&data, &lsize, stdin);
+    data[lsize - 1] = '\0';
+  }
   close(s);
-  printf("%s", buf);
   return 0;
 }
