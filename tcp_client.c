@@ -21,7 +21,7 @@ int main() {
   scanf("%s", SERVER);
   printf("Enter the port:\n");
   scanf("%d", &PORT);
-  getline(&data, &lsize, stdin);
+  lsize = getline(&data, &lsize, stdin);
   data[lsize - 1] = '\0';
   s = socket(AF_INET, SOCK_STREAM, 0);
   if (s < 0) {
